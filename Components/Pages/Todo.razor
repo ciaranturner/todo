@@ -28,7 +28,7 @@
                        </span>
                    </td>
                    <td>
-                       <input @bind = "todo.Task" class = "form-control" />
+                       <input @bind = "todo.Task" @bind:after = "() => saveTask(todo)" class = "form-control" />
                    </td>
                    <td>
                         <span style = "cursor: pointer; color: red;" @onclick="() => deleteTask(todo)">
@@ -52,6 +52,11 @@
 
     private async Task clickedDone(Item item){
         item.Done = !item.Done;
+        db.Todos.Update(item);
+        await db.SaveChangesAsync();
+    }
+
+    private async Task saveTask(Item item){
         db.Todos.Update(item);
         await db.SaveChangesAsync();
     }
