@@ -21,7 +21,9 @@ rad.json
 #Test results file
 TestResults.xml
 .vs/
+TemplateEngineHost/
 *.suo
+*.user
 bin/
 obj/
 *.db
